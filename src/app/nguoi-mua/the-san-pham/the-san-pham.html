@@ -1,0 +1,22 @@
+<div class="the-san-pham" (click)="xemChiTiet()">
+  <div class="anh-san-pham">
+    <img [src]="layAnh(sanPham.hinhAnh)" [alt]="sanPham.ten" />
+
+    <button class="btn-yeu-thich" type="button" (click)="doiTrangThaiYeuThich($event)">
+      {{ yeuThich ? '❤️' : '♡' }}
+    </button>
+  </div>
+
+  <div class="noi-dung">
+    <h3>{{ sanPham.ten }}</h3>
+    <p class="gia">{{ dinhDangGia(sanPham.gia) }}</p>
+
+    <p class="mo-ta-ngan">
+      {{ sanPham.danhMuc }} • {{ sanPham.tinhTrang }}
+    </p>
+
+    <p class="dia-diem">
+      {{ sanPham.diaDiem }}
+    </p>
+  </div>
+</div>

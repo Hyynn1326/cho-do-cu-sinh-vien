@@ -1,0 +1,7 @@
+.phe-duyet-tin { background: white; border-radius: 16px; padding: 24px; border: 1px solid #eee; }
+.section-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; }
+.section-header h2 { margin-bottom: 6px; }
+.section-header p { color: #666; font-size: 14px; }
+.section-header select { padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+.danh-sach-duyet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 1200px) { .danh-sach-duyet { grid-template-columns: 1fr; } }

@@ -1,0 +1,22 @@
+<div class="tin-cho-duyet">
+  <img [src]="layAnh(tin.hinhAnh)" [alt]="tin.ten" />
+  <div class="noi-dung">
+    <div class="dong-trang-thai">
+      <span class="badge">{{ tin.trangThai }}</span>
+      <small>{{ tin.thoiGianDang }}</small>
+    </div>
+    <h3>{{ tin.ten }}</h3>
+    <p class="gia">{{ dinhDangGia(tin.gia) }}</p>
+    <div class="thong-tin">
+      <p><b>Người đăng:</b> {{ tin.nguoiBan }}</p>
+      <p><b>Danh mục:</b> {{ tin.danhMuc }}</p>
+      <p><b>Tình trạng:</b> {{ tin.tinhTrang }}</p>
+      <p><b>Địa điểm:</b> {{ tin.diaDiem }}</p>
+    </div>
+    <div class="hanh-dong">
+      <button class="btn-xem">Xem chi tiết</button>
+      <button class="btn-duyet" (click)="duyetTin()">Duyệt</button>
+      <button class="btn-tu-choi" (click)="tuChoiTin()">Từ chối</button>
+    </div>
+  </div>
+</div>

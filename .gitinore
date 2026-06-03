@@ -1,0 +1,23 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Angular
+.angular/
+dist/
+out-tsc/
+
+# VS Code
+.vscode/
+
+# Environment
+.env
+backend/.env
+
+# Upload images
+backend/uploads/
+
+# OS
+.DS_Store
+Thumbs.db

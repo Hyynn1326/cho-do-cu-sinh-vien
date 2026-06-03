@@ -1,0 +1,51 @@
+<div class="quan-ly-danh-muc">
+  <div class="section-header">
+    <div>
+      <h2>Quản lý danh mục</h2>
+      <p>Thêm, ẩn hoặc hiển thị các danh mục sản phẩm từ SQL.</p>
+    </div>
+
+    <button type="button" (click)="taiDanhMuc()">Tải lại</button>
+  </div>
+
+  <div class="form-them-nhanh">
+    <input
+      type="text"
+      placeholder="Tên danh mục mới..."
+      [(ngModel)]="tenDanhMucMoi"
+      name="tenDanhMucMoi"
+      (keyup.enter)="themDanhMuc()"
+    />
+
+    <button type="button" (click)="themDanhMuc()">
+      Thêm danh mục
+    </button>
+  </div>
+
+  <p class="dang-tai" *ngIf="dangTai">Đang tải danh mục...</p>
+
+  <p class="thong-bao-loi" *ngIf="loi">
+    {{ loi }}
+  </p>
+
+  <div class="danh-sach-danh-muc" *ngIf="!dangTai && !loi">
+    <div class="dong-danh-muc" *ngFor="let danhMuc of danhSachDanhMuc">
+      <div>
+        <h3>{{ danhMuc.ten }}</h3>
+        <p>{{ danhMuc.soTin || 0 }} tin đang sử dụng</p>
+      </div>
+
+      <div class="hanh-dong">
+        <span
+          [class.dang-dung]="danhMuc.trangThai === 'Đang dùng'"
+          [class.tam-an]="danhMuc.trangThai === 'Tạm ẩn'">
+          {{ danhMuc.trangThai }}
+        </span>
+
+        <button type="button" (click)="anHienDanhMuc(danhMuc)">
+          {{ danhMuc.trangThai === 'Đang dùng' ? 'Ẩn' : 'Hiện' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

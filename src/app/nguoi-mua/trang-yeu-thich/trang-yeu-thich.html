@@ -1,0 +1,27 @@
+<p>trang-yeu-thich works!</p>
+<div class="trang-yeu-thich">
+    <div class="header-yeu-thich">
+      <div>
+        <h1>Sản phẩm yêu thích</h1>
+        <p>Danh sách sản phẩm bạn đã lưu lại để xem sau.</p>
+      </div>
+  
+      <div class="hanh-dong-header">
+        <button type="button" class="btn-phu" (click)="quayLai()">← Quay lại</button>
+        <button type="button" class="btn-xoa" (click)="xoaTatCa()" *ngIf="danhSachYeuThich.length > 0">
+          Xóa tất cả
+        </button>
+      </div>
+    </div>
+  
+    <div class="thong-bao-rong" *ngIf="danhSachYeuThich.length === 0">
+      Bạn chưa yêu thích sản phẩm nào.
+    </div>
+  
+    <div class="grid-san-pham" *ngIf="danhSachYeuThich.length > 0">
+      <app-the-san-pham
+        *ngFor="let sanPham of danhSachYeuThich"
+        [sanPham]="sanPham">
+      </app-the-san-pham>
+    </div>
+  </div>

@@ -1,0 +1,34 @@
+<div class="trang-nguoi-mua">
+  <header class="hero">
+    <a routerLink="/yeu-thich" class="nut-yeu-thich-header">
+      ❤ Yêu thích
+    </a>
+    
+    <button type="button" class="btn-dang-xuat" (click)="dangXuat()">
+      Đăng xuất
+    </button>
+    <div>
+      <h1>Chợ đồ cũ sinh viên</h1>
+      <p>Mua bán giáo trình, đồ học tập, đồ điện tử và vật dụng sinh viên.</p>
+    </div>
+
+    <div class="hero-actions">
+      <a routerLink="/nguoi-ban">Kênh người bán</a>
+      <a routerLink="/admin">Admin</a>
+    </div>
+  </header>
+
+  <section class="search-box">
+    <input type="text" placeholder="Tìm sách, laptop, xe đạp, bàn học..." />
+    <select>
+      <option>Tất cả danh mục</option>
+      <option>Sách giáo trình</option>
+      <option>Đồ điện tử</option>
+      <option>Đồ học tập</option>
+      <option>Xe đạp</option>
+    </select>
+    <button>Tìm kiếm</button>
+  </section>
+
+  <app-danh-sach-san-pham></app-danh-sach-san-pham>
+</div>

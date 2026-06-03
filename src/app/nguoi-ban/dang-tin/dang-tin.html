@@ -1,0 +1,58 @@
+<div class="dang-tin-card">
+  <h2>Đăng tin rao vặt</h2>
+  <p class="mo-ta-ngan">Điền thông tin sản phẩm để gửi tin cho kiểm duyệt viên.</p>
+
+  <form>
+    <label>Tiêu đề tin đăng</label>
+    <input type="text" placeholder="Ví dụ: Bán giáo trình Angular còn mới" [(ngModel)]="ten" name="ten" />
+
+    <label>Danh mục</label>
+    <select [(ngModel)]="danhMuc" name="danhMuc">
+      <option value="">Chọn danh mục</option>
+    
+      <option *ngFor="let danhMucItem of danhSachDanhMuc" [value]="danhMucItem.ten">
+        {{ danhMucItem.ten }}
+      </option>
+    </select>
+
+    <label>Giá bán</label>
+    <input type="number" placeholder="Nhập giá bán VNĐ" [(ngModel)]="gia" name="gia" />
+
+    <label>Tình trạng sản phẩm</label>
+    <select [(ngModel)]="tinhTrang" name="tinhTrang">
+      <option value="Như mới">Như mới</option>
+      <option value="Còn tốt">Còn tốt</option>
+      <option value="Đã sử dụng">Đã sử dụng</option>
+      <option value="Cần sửa nhẹ">Cần sửa nhẹ</option>
+    </select>
+
+    <label>Ảnh sản phẩm</label>
+    <label class="upload-box" for="fileAnh">
+      <span>+</span>
+      <p>Chọn hình ảnh từ máy tính</p>
+      <small>Ảnh lưu vào backend/uploads, đường dẫn ảnh lưu vào SQL.</small>
+    </label>
+
+    <input id="fileAnh" type="file" accept="image/*" hidden (change)="chonAnh($event)" />
+
+    <div class="anh-xem-truoc" *ngIf="anhXemTruoc">
+      <img [src]="anhXemTruoc" alt="Ảnh xem trước" />
+    </div>
+
+    <label>Mô tả chi tiết</label>
+    <textarea rows="5" placeholder="Mô tả tình trạng, lý do bán, phụ kiện đi kèm..." [(ngModel)]="moTa" name="moTa"></textarea>
+
+    <label>Địa điểm giao dịch</label>
+    <input type="text" placeholder="Ví dụ: KTX Đại học Cần Thơ" [(ngModel)]="diaDiem" name="diaDiem" />
+
+    <label>Người bán</label>
+    <input type="text" placeholder="Nhập tên người bán" [(ngModel)]="nguoiBan" name="nguoiBan" />
+
+    <label>Số điện thoại/Zalo liên hệ</label>
+    <input type="text" placeholder="Nhập số điện thoại hoặc Zalo" [(ngModel)]="soDienThoai" name="soDienThoai" />
+
+    <button type="button" class="btn-submit" (click)="dangTin()" [disabled]="dangGui">
+      {{ dangGui ? 'Đang gửi...' : 'Gửi tin chờ duyệt' }}
+    </button>
+  </form>
+</div>

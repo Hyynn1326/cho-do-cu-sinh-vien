@@ -1,0 +1,94 @@
+<div class="tin-cua-toi">
+  <div class="tieu-de-khu-vuc">
+    <div>
+      <h2>Tin của tôi</h2>
+      <p>Quản lý các tin thuộc tài khoản người bán đang đăng nhập.</p>
+    </div>
+
+    <button type="button" (click)="taiDanhSachTin()">Tải lại</button>
+  </div>
+
+  <div class="form-sua" *ngIf="dangSua">
+    <h3>Sửa tin đăng</h3>
+
+    <label>Tên sản phẩm</label>
+    <input type="text" [(ngModel)]="ten" name="ten" />
+
+    <label>Danh mục</label>
+    <select [(ngModel)]="danhMuc" name="danhMuc">
+      <option value="Sách giáo trình">Sách giáo trình</option>
+      <option value="Đồ điện tử">Đồ điện tử</option>
+      <option value="Đồ học tập">Đồ học tập</option>
+      <option value="Xe đạp">Xe đạp</option>
+      <option value="Nội thất phòng trọ">Nội thất phòng trọ</option>
+      <option value="Đồ thể thao">Đồ thể thao</option>
+    </select>
+
+    <label>Giá bán</label>
+    <input type="number" [(ngModel)]="gia" name="gia" />
+
+    <label>Tình trạng</label>
+    <select [(ngModel)]="tinhTrang" name="tinhTrang">
+      <option value="Như mới">Như mới</option>
+      <option value="Còn tốt">Còn tốt</option>
+      <option value="Đã sử dụng">Đã sử dụng</option>
+      <option value="Cần sửa nhẹ">Cần sửa nhẹ</option>
+    </select>
+
+    <label>Địa điểm</label>
+    <input type="text" [(ngModel)]="diaDiem" name="diaDiem" />
+
+    <label>Người bán</label>
+    <input type="text" [(ngModel)]="nguoiBan" name="nguoiBan" />
+
+    <label>Số điện thoại/Zalo</label>
+    <input type="text" [(ngModel)]="soDienThoai" name="soDienThoai" />
+
+    <label>Mô tả</label>
+    <textarea rows="4" [(ngModel)]="moTa" name="moTa"></textarea>
+
+    <label>Ảnh sản phẩm</label>
+    <input type="file" accept="image/*" (change)="chonAnh($event)" />
+
+    <div class="anh-xem-truoc" *ngIf="anhXemTruoc">
+      <img [src]="anhXemTruoc" alt="Ảnh xem trước" />
+    </div>
+
+    <div class="nut-form">
+      <button type="button" class="btn-luu" (click)="capNhatTin()">Cập nhật</button>
+      <button type="button" class="btn-huy" (click)="huySua()">Hủy</button>
+    </div>
+  </div>
+
+  <p class="dang-tai" *ngIf="dangTai">Đang tải dữ liệu...</p>
+
+  <p class="thong-bao-loi" *ngIf="loi">
+    {{ loi }}
+  </p>
+
+  <p class="thong-bao-rong" *ngIf="!dangTai && !loi && danhSachTin.length === 0">
+    Bạn chưa đăng tin nào.
+  </p>
+
+  <div class="danh-sach-tin" *ngIf="!dangTai && danhSachTin.length > 0">
+    <div class="tin-item" *ngFor="let tin of danhSachTin">
+      <img [src]="layAnh(tin.hinhAnh)" [alt]="tin.ten" />
+
+      <div class="noi-dung-tin">
+        <h3>{{ tin.ten }}</h3>
+        <p class="gia">{{ dinhDangGia(tin.gia) }}</p>
+        <p>{{ tin.danhMuc }} • {{ tin.tinhTrang }}</p>
+        <p>{{ tin.diaDiem }}</p>
+        <p>Trạng thái: <b>{{ tin.trangThai }}</b></p>
+
+        <div class="hanh-dong">
+          <button (click)="batDauSua(tin)">Sửa</button>
+          <button (click)="doiTrangThai(tin.id, 'Tạm ẩn')">Tạm ẩn</button>
+          <button (click)="doiTrangThai(tin.id, 'Đã bán')">Đã bán</button>
+          <button (click)="doiTrangThai(tin.id, 'Chờ duyệt')">Gửi duyệt lại</button>
+          <button class="btn-xoa" (click)="xoaTin(tin.id)">Xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

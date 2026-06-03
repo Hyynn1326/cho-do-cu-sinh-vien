@@ -1,0 +1,97 @@
+.trang-yeu-thich {
+    min-height: 100vh;
+    background: #f5f6f8;
+    padding: 28px 48px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+  }
+  
+  .header-yeu-thich {
+    background: linear-gradient(135deg, #ffba00, #ffd766);
+    padding: 26px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  
+  .header-yeu-thich h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+  }
+  
+  .header-yeu-thich p {
+    margin: 0;
+    color: #333;
+  }
+  
+  .hanh-dong-header {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .hanh-dong-header button {
+    border: none;
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .btn-phu {
+    background: #222;
+    color: white;
+  }
+  
+  .btn-xoa {
+    background: #d0021b;
+    color: white;
+  }
+  
+  .thong-bao-rong {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #eeeeee;
+    text-align: center;
+    color: #555;
+  }
+  
+  .grid-san-pham {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  
+  @media (max-width: 1200px) {
+    .grid-san-pham {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .trang-yeu-thich {
+      padding: 20px;
+    }
+  
+    .header-yeu-thich {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .hanh-dong-header {
+      flex-direction: column;
+    }
+  
+    .grid-san-pham {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .grid-san-pham {
+      grid-template-columns: 1fr;
+    }
+  }

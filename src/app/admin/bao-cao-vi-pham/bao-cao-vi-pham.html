@@ -1,0 +1,83 @@
+<div class="bao-cao-vi-pham">
+  <div class="section-header">
+    <div>
+      <h2>Báo cáo vi phạm</h2>
+      <p>Tiếp nhận và xử lý phản hồi về tin ảo hoặc nội dung không phù hợp.</p>
+    </div>
+
+    <div class="loc-bao-cao">
+      <select [(ngModel)]="boLocTrangThai" (change)="locBaoCao()">
+        <option value="">Tất cả</option>
+        <option value="Chưa xử lý">Chưa xử lý</option>
+        <option value="Đang xử lý">Đang xử lý</option>
+        <option value="Đã xử lý">Đã xử lý</option>
+      </select>
+
+      <button type="button" (click)="taiBaoCao()">Tải lại</button>
+    </div>
+  </div>
+
+  <p class="dang-tai" *ngIf="dangTai">Đang tải báo cáo...</p>
+
+  <p class="thong-bao-loi" *ngIf="loi">
+    {{ loi }}
+  </p>
+
+  <p class="thong-bao-rong" *ngIf="!dangTai && !loi && danhSachHienThi.length === 0">
+    Chưa có báo cáo vi phạm nào.
+  </p>
+
+  <div class="danh-sach-bao-cao" *ngIf="!dangTai && !loi">
+    <div class="bao-cao-card" *ngFor="let baoCao of danhSachHienThi">
+      <div class="dong-dau">
+        <span
+          class="muc-do"
+          [class.thap]="baoCao.mucDo === 'Thấp'"
+          [class.trung-binh]="baoCao.mucDo === 'Trung bình'"
+          [class.cao]="baoCao.mucDo === 'Cao'">
+          {{ baoCao.mucDo }}
+        </span>
+
+        <small>{{ dinhDangNgay(baoCao.ngayBaoCao) }}</small>
+      </div>
+
+      <h3>{{ baoCao.tieuDeTin || 'Sản phẩm không còn tồn tại' }}</h3>
+
+      <p class="nguoi-bao-cao">
+        <b>Người báo cáo:</b>
+        {{ baoCao.nguoiBaoCao || 'Không rõ' }}
+        <span *ngIf="baoCao.emailNguoiBaoCao">({{ baoCao.emailNguoiBaoCao }})</span>
+      </p>
+
+      <p class="nguoi-bao-cao">
+        <b>Người bán:</b> {{ baoCao.nguoiBan || 'Chưa cập nhật' }}
+      </p>
+
+      <p class="ly-do">
+        {{ baoCao.lyDo }}
+      </p>
+
+      <div class="trang-thai">
+        <b>Trạng thái:</b>
+        <span>{{ baoCao.trangThai }}</span>
+      </div>
+
+      <div class="hanh-dong">
+        <button
+          type="button"
+          (click)="capNhatTrangThai(baoCao, 'Đang xử lý')"
+          [disabled]="baoCao.trangThai === 'Đang xử lý'">
+          Đang xử lý
+        </button>
+
+        <button
+          type="button"
+          class="btn-xong"
+          (click)="capNhatTrangThai(baoCao, 'Đã xử lý')"
+          [disabled]="baoCao.trangThai === 'Đã xử lý'">
+          Đã xử lý
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

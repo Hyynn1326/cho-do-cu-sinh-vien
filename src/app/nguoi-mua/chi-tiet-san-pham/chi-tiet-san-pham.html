@@ -1,0 +1,76 @@
+<div class="trang-chi-tiet">
+  <button class="btn-quay-lai" type="button" (click)="quayLai()">
+    ← Quay lại
+  </button>
+
+  <p class="dang-tai" *ngIf="dangTai">Đang tải chi tiết sản phẩm...</p>
+
+  <p class="thong-bao-loi" *ngIf="loi">
+    {{ loi }}
+  </p>
+
+  <div class="chi-tiet-card" *ngIf="!dangTai && sanPham">
+    <div class="cot-anh">
+      <img [src]="layAnh(sanPham.hinhAnh)" [alt]="sanPham.ten" />
+    </div>
+
+    <div class="cot-thong-tin">
+      <h1>{{ sanPham.ten }}</h1>
+
+      <p class="gia">{{ dinhDangGia(sanPham.gia) }}</p>
+
+      <div class="thong-tin-nhanh">
+        <p><b>Danh mục:</b> {{ sanPham.danhMuc }}</p>
+        <p><b>Tình trạng:</b> {{ sanPham.tinhTrang }}</p>
+        <p><b>Địa điểm:</b> {{ sanPham.diaDiem }}</p>
+        <p><b>Thời gian đăng:</b> {{ sanPham.thoiGianDang }}</p>
+      </div>
+
+      <div class="lien-he">
+        <h3>Thông tin liên hệ</h3>
+        <p><b>Người bán:</b> {{ sanPham.nguoiBan || 'Chưa cập nhật' }}</p>
+        <p><b>Số điện thoại/Zalo:</b> {{ sanPham.soDienThoai || 'Chưa cập nhật' }}</p>
+      </div>
+
+      <div class="mo-ta">
+        <h3>Mô tả sản phẩm</h3>
+        <p>{{ sanPham.moTa || 'Người bán chưa nhập mô tả.' }}</p>
+      </div>
+      
+      <div class="bao-cao-box">
+        <button type="button" class="btn-bao-cao" (click)="batTatFormBaoCao()">
+          ⚠ Báo cáo vi phạm
+        </button>
+      
+        <div class="form-bao-cao" *ngIf="hienFormBaoCao">
+          <h3>Báo cáo sản phẩm này</h3>
+      
+          <label>Mức độ</label>
+          <select [(ngModel)]="mucDoBaoCao" name="mucDoBaoCao">
+            <option value="Thấp">Thấp</option>
+            <option value="Trung bình">Trung bình</option>
+            <option value="Cao">Cao</option>
+          </select>
+      
+          <label>Lý do báo cáo</label>
+          <textarea
+            rows="4"
+            placeholder="Ví dụ: Tin ảo, sai mô tả, có dấu hiệu lừa đảo..."
+            [(ngModel)]="lyDoBaoCao"
+            name="lyDoBaoCao">
+          </textarea>
+      
+          <div class="nut-bao-cao">
+            <button type="button" (click)="guiBaoCao()" [disabled]="dangGuiBaoCao">
+              {{ dangGuiBaoCao ? 'Đang gửi...' : 'Gửi báo cáo' }}
+            </button>
+      
+            <button type="button" class="btn-huy" (click)="batTatFormBaoCao()">
+              Hủy
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

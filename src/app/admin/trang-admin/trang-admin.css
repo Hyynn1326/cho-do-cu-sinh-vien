@@ -1,0 +1,55 @@
+.trang-admin {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 28px 48px;
+  color: #222;
+}
+
+.admin-header {
+  background: linear-gradient(135deg, #ffba00, #ffd766);
+  padding: 28px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.admin-title h1 { font-size: 32px; margin-bottom: 8px; }
+.admin-title p { color: #333; }
+.admin-actions { display: flex; gap: 12px; }
+.admin-actions a { background: #222; color: white; padding: 11px 16px; border-radius: 8px; font-weight: bold; text-decoration: none; }
+
+.admin-tabs { background: white; border-radius: 14px; padding: 12px; border: 1px solid #eee; display: flex; gap: 12px; margin-bottom: 24px; }
+.admin-tabs button { flex: 1; border: none; background: #f1f1f1; color: #333; padding: 13px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.admin-tabs button:hover, .admin-tabs button.active { background: #ffba00; color: #222; }
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.stat-card { background: white; padding: 22px; border-radius: 14px; border: 1px solid #eee; }
+.stat-card span { display: block; font-size: 30px; font-weight: bold; color: #d0021b; margin-bottom: 6px; }
+.stat-card p { color: #666; }
+.noi-dung-tong-quan { display: flex; flex-direction: column; gap: 24px; }
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 992px) { .trang-admin { padding: 20px; } .admin-header { flex-direction: column; align-items: flex-start; gap: 18px; } .admin-actions { width: 100%; } .admin-actions a { flex: 1; text-align: center; } .admin-tabs { flex-wrap: wrap; } .admin-tabs button { flex: 1 1 calc(50% - 12px); } .admin-stats { grid-template-columns: repeat(2, 1fr); } .admin-grid { grid-template-columns: 1fr; } }
+@media (max-width: 576px) { .admin-tabs button { flex: 1 1 100%; } .admin-stats { grid-template-columns: 1fr; } .admin-actions { flex-direction: column; } }
+
+.admin-actions .btn-dang-xuat {
+  border: none;
+  background: #d0021b;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.admin-actions .btn-dang-xuat:hover {
+  background: #b80018;
+  transform: translateY(-2px);
+}

@@ -1,0 +1,131 @@
+.quan-ly-nguoi-dung {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #eee;
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  
+  .section-header h2 {
+    margin-bottom: 6px;
+  }
+  
+  .section-header p {
+    color: #666;
+    font-size: 14px;
+  }
+  
+  .section-header button {
+    border: none;
+    background: #1f2937;
+    color: white;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .bo-loc {
+    display: grid;
+    grid-template-columns: 1fr 200px 200px;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  
+  .bo-loc input,
+  .bo-loc select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+  }
+  
+  .dang-tai,
+  .thong-bao-loi,
+  .thong-bao-rong {
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 10px;
+    color: #555;
+  }
+  
+  .thong-bao-loi {
+    background: #ffebee;
+    color: #c62828;
+  }
+  
+  .bang-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+  }
+  
+  th,
+  td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+  }
+  
+  th {
+    background: #f8fafc;
+    color: #374151;
+  }
+  
+  .badge {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  
+  .hoat-dong {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+  
+  .da-khoa {
+    background: #ffebee;
+    color: #c62828;
+  }
+  
+  .btn-trang-thai {
+    border: none;
+    background: #d0021b;
+    color: white;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .btn-mo-khoa {
+    background: #2e7d32;
+  }
+  
+  @media (max-width: 900px) {
+    .section-header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .bo-loc {
+      grid-template-columns: 1fr;
+    }
+  }

@@ -1,0 +1,65 @@
+<div class="bo-loc-san-pham">
+  <div class="dong-tim-kiem">
+    <input
+      type="text"
+      placeholder="Tìm sản phẩm, danh mục, địa điểm..."
+      [(ngModel)]="tuKhoa"
+      (input)="locSanPham()"
+    />
+
+    <button type="button" (click)="xoaBoLoc()">Xóa lọc</button>
+  </div>
+
+  <div class="dong-bo-loc">
+    <select [(ngModel)]="danhMucDangChon" (change)="locSanPham()">
+      <option value="">Tất cả danh mục</option>
+      <option *ngFor="let danhMuc of danhSachDanhMuc" [value]="danhMuc.ten">
+        {{ danhMuc.ten }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="tinhTrangDangChon" (change)="locSanPham()">
+      <option value="">Tất cả tình trạng</option>
+      <option *ngFor="let tinhTrang of danhSachTinhTrang" [value]="tinhTrang">
+        {{ tinhTrang }}
+      </option>
+    </select>
+
+    <input
+      type="number"
+      placeholder="Giá từ"
+      [(ngModel)]="giaTu"
+      (input)="locSanPham()"
+    />
+
+    <input
+      type="number"
+      placeholder="Giá đến"
+      [(ngModel)]="giaDen"
+      (input)="locSanPham()"
+    />
+  </div>
+
+  <p class="ket-qua-loc">
+    Tìm thấy <b>{{ danhSachHienThi.length }}</b> sản phẩm
+  </p>
+</div>
+
+<div class="trang-thai-tai" *ngIf="dangTai">
+  Đang tải sản phẩm...
+</div>
+
+<div class="thong-bao-loi" *ngIf="loi">
+  {{ loi }}
+</div>
+
+<div class="thong-bao-rong" *ngIf="!dangTai && !loi && danhSachHienThi.length === 0">
+  Không tìm thấy sản phẩm phù hợp.
+</div>
+
+<div class="grid-san-pham" *ngIf="!dangTai && danhSachHienThi.length > 0">
+  <app-the-san-pham
+    *ngFor="let sanPham of danhSachHienThi"
+    [sanPham]="sanPham">
+  </app-the-san-pham>
+</div>

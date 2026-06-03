@@ -1,0 +1,244 @@
+.trang-chi-tiet {
+    min-height: 100vh;
+    background: #f5f6f8;
+    padding: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+  }
+  
+  .btn-quay-lai {
+    border: none;
+    background: #222;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 18px;
+  }
+  
+  .dang-tai,
+  .thong-bao-loi {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+  }
+  
+  .thong-bao-loi {
+    color: #c62828;
+  }
+  
+  .chi-tiet-card {
+    display: grid;
+    grid-template-columns: minmax(300px, 520px) 1fr;
+    gap: 24px;
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid #eeeeee;
+  }
+  
+  .cot-anh img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 16px;
+    background: #eeeeee;
+  }
+  
+  .cot-thong-tin h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    line-height: 1.25;
+  }
+  
+  .gia {
+    color: #d0021b;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 18px;
+  }
+  
+  .thong-tin-nhanh,
+  .lien-he,
+  .mo-ta {
+    border-top: 1px solid #eeeeee;
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+  
+  .thong-tin-nhanh p,
+  .lien-he p,
+  .mo-ta p {
+    margin: 9px 0;
+    color: #555;
+    line-height: 1.5;
+  }
+  
+  .lien-he h3,
+  .mo-ta h3 {
+    margin-bottom: 10px;
+    color: #222;
+  }
+  
+  @media (max-width: 900px) {
+    .chi-tiet-card {
+      grid-template-columns: 1fr;
+    }
+  
+    .cot-anh img {
+      height: 320px;
+    }
+  }
+  .bao-cao-box {
+    border-top: 1px solid #eeeeee;
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+  
+  .btn-bao-cao {
+    border: none;
+    background: #fff3f3;
+    color: #c62828;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .form-bao-cao {
+    margin-top: 14px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  
+  .form-bao-cao h3 {
+    margin-bottom: 12px;
+  }
+  
+  .form-bao-cao label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+  }
+  
+  .form-bao-cao select,
+  .form-bao-cao textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 9px;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+    color: #222;
+  }
+  
+  .nut-bao-cao {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  
+  .nut-bao-cao button {
+    border: none;
+    background: #c62828;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .nut-bao-cao button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .nut-bao-cao .btn-huy {
+    background: #e5e7eb;
+    color: #333;
+  }
+  .bao-cao-box {
+    border-top: 1px solid #333;
+    padding-top: 18px;
+    margin-top: 18px;
+  }
+  
+  .btn-bao-cao {
+    border: none;
+    background: #d0021b;
+    color: #ffffff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 6px 16px rgba(208, 2, 27, 0.28);
+  }
+  
+  .btn-bao-cao:hover {
+    background: #b80018;
+    transform: translateY(-1px);
+  }
+  
+  .form-bao-cao {
+    margin-top: 14px;
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  
+  .form-bao-cao h3 {
+    margin-bottom: 12px;
+    color: #ffffff;
+  }
+  
+  .form-bao-cao label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+    color: #ffffff;
+  }
+  
+  .form-bao-cao select,
+  .form-bao-cao textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #555;
+    border-radius: 9px;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #111;
+    color: #ffffff;
+  }
+  
+  .nut-bao-cao {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  
+  .nut-bao-cao button {
+    border: none;
+    background: #d0021b;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .nut-bao-cao button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .nut-bao-cao .btn-huy {
+    background: #444;
+    color: #ffffff;
+  }

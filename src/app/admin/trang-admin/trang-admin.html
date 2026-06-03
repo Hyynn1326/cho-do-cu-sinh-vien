@@ -1,0 +1,81 @@
+<div class="trang-admin">
+  <header class="admin-header">
+    <div class="admin-title">
+      <h1>Bảng điều khiển Admin</h1>
+      <p>Kiểm duyệt tin đăng, quản lý danh mục và xử lý báo cáo vi phạm.</p>
+    </div>
+
+    <div class="admin-actions">
+      <a routerLink="/nguoi-mua">Trang người mua</a>
+      <a routerLink="/nguoi-ban">Trang người bán</a>
+    
+      <button type="button" class="btn-dang-xuat" (click)="dangXuat()">
+        Đăng xuất
+      </button>
+    </div>
+  </header>
+
+  <nav class="admin-tabs">
+    <button [class.active]="mucDangChon === 'tong-quan'" (click)="chonMuc('tong-quan')">Tổng quan</button>
+    <button [class.active]="mucDangChon === 'phe-duyet-tin'" (click)="chonMuc('phe-duyet-tin')">Phê duyệt tin</button>
+    <button [class.active]="mucDangChon === 'quan-ly-danh-muc'" (click)="chonMuc('quan-ly-danh-muc')">Quản lý danh mục</button>
+    <button [class.active]="mucDangChon === 'bao-cao-vi-pham'" (click)="chonMuc('bao-cao-vi-pham')">Báo cáo vi phạm</button>
+    <button
+      [class.active]="mucDangChon === 'quan-ly-nguoi-dung'"
+      (click)="chonMuc('quan-ly-nguoi-dung')">
+      Quản lý người dùng
+    </button>
+  </nav>
+
+  <section class="admin-stats">
+    <div class="stat-card">
+      <span>{{ dangTaiThongKe ? '...' : thongKe.tinChoDuyet }}</span>
+      <p>Tin chờ duyệt</p>
+    </div>
+  
+    <div class="stat-card">
+      <span>{{ dangTaiThongKe ? '...' : thongKe.tongTinDang }}</span>
+      <p>Tổng tin đăng</p>
+    </div>
+  
+    <div class="stat-card">
+      <span>{{ dangTaiThongKe ? '...' : thongKe.tongDanhMuc }}</span>
+      <p>Danh mục</p>
+    </div>
+  
+    <div class="stat-card">
+      <span>{{ dangTaiThongKe ? '...' : thongKe.baoCaoMoi }}</span>
+      <p>Báo cáo mới</p>
+    </div>
+  
+    <div class="stat-card">
+      <span>{{ dangTaiThongKe ? '...' : thongKe.tongNguoiMua }}</span>
+      <p>Người mua</p>
+    </div>
+  
+    <div class="stat-card">
+      <span>{{ dangTaiThongKe ? '...' : thongKe.tongNguoiBan }}</span>
+      <p>Người bán</p>
+    </div>
+  </section>
+
+  <main class="admin-content">
+    <section *ngIf="mucDangChon === 'tong-quan'">
+      <div class="noi-dung-tong-quan">
+        <app-phe-duyet-tin></app-phe-duyet-tin>
+        <div class="admin-grid">
+          <app-quan-ly-danh-muc></app-quan-ly-danh-muc>
+          <app-bao-cao-vi-pham></app-bao-cao-vi-pham>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="mucDangChon === 'phe-duyet-tin'"><app-phe-duyet-tin></app-phe-duyet-tin></section>
+    <section *ngIf="mucDangChon === 'quan-ly-danh-muc'"><app-quan-ly-danh-muc></app-quan-ly-danh-muc></section>
+    <section *ngIf="mucDangChon === 'bao-cao-vi-pham'"><app-bao-cao-vi-pham></app-bao-cao-vi-pham></section>
+    <section *ngIf="mucDangChon === 'quan-ly-nguoi-dung'">
+      <app-quan-ly-nguoi-dung></app-quan-ly-nguoi-dung>
+    </section>
+  </main>
+
+</div>

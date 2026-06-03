@@ -1,0 +1,43 @@
+.dang-tin-card {
+  background: #191b1c;
+  border: 1px solid #444;
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.dang-tin-card h2 { font-size: 32px; margin-bottom: 8px; }
+.mo-ta-ngan { color: #aaa; margin-bottom: 22px; }
+form { display: flex; flex-direction: column; gap: 10px; }
+label { font-weight: bold; margin-top: 6px; }
+input, select, textarea {
+  width: 100%;
+  background: #3a3a3a;
+  color: white;
+  border: 1px solid #777;
+  border-radius: 10px;
+  padding: 12px;
+  outline: none;
+}
+.upload-box {
+  border: 2px dashed #777;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  color: #ddd;
+}
+.upload-box span { display: block; font-size: 34px; }
+.upload-box small { color: #aaa; }
+.anh-xem-truoc { margin-top: 12px; border-radius: 10px; overflow: hidden; border: 1px solid #444; }
+.anh-xem-truoc img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+.btn-submit {
+  margin-top: 12px;
+  background: #ffba00;
+  border: none;
+  color: #222;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }

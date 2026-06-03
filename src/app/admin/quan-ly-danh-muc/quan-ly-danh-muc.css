@@ -1,0 +1,30 @@
+.quan-ly-danh-muc { background: white; border-radius: 16px; padding: 24px; border: 1px solid #eee; }
+.section-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; }
+.section-header h2 { margin-bottom: 6px; }
+.section-header p { color: #666; font-size: 14px; }
+.section-header button, .form-them-nhanh button, .hanh-dong button { border: none; background: #1f2937; color: white; padding: 10px 13px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.form-them-nhanh { display: flex; gap: 10px; margin-bottom: 18px; }
+.form-them-nhanh input { flex: 1; padding: 11px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+.danh-sach-danh-muc { display: flex; flex-direction: column; gap: 10px; }
+.dong-danh-muc { display: flex; justify-content: space-between; gap: 12px; align-items: center; border: 1px solid #eee; padding: 14px; border-radius: 12px; }
+.dong-danh-muc h3 { font-size: 16px; margin-bottom: 4px; }
+.dong-danh-muc p { color: #666; font-size: 14px; }
+.hanh-dong { display: flex; align-items: center; gap: 8px; }
+.hanh-dong span { white-space: nowrap; padding: 6px 9px; border-radius: 999px; font-size: 13px; font-weight: bold; }
+.dang-dung { background: #e8f5e9; color: #2e7d32; }
+.tam-an { background: #eceff1; color: #455a64; }
+@media (max-width: 576px) { .section-header, .form-them-nhanh, .dong-danh-muc { flex-direction: column; align-items: stretch; } .hanh-dong { justify-content: space-between; } }
+
+.dang-tai,
+.thong-bao-loi {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 10px;
+  color: #555;
+  margin-bottom: 14px;
+}
+
+.thong-bao-loi {
+  background: #ffebee;
+  color: #c62828;
+}

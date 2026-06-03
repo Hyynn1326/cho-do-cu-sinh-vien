@@ -1,0 +1,90 @@
+<div class="quan-ly-nguoi-dung">
+    <div class="section-header">
+      <div>
+        <h2>Quản lý người dùng</h2>
+        <p>Xem, lọc và khóa/mở tài khoản người mua, người bán.</p>
+      </div>
+  
+      <button type="button" (click)="taiNguoiDung()">Tải lại</button>
+    </div>
+  
+    <div class="bo-loc">
+      <input
+        type="text"
+        placeholder="Tìm theo họ tên, email, số điện thoại..."
+        [(ngModel)]="tuKhoa"
+        (input)="locNguoiDung()"
+      />
+  
+      <select [(ngModel)]="vaiTroDangChon" (change)="locNguoiDung()">
+        <option value="">Tất cả vai trò</option>
+        <option value="ADMIN">Admin</option>
+        <option value="NGUOI_MUA">Người mua</option>
+        <option value="NGUOI_BAN">Người bán</option>
+      </select>
+  
+      <select [(ngModel)]="trangThaiDangChon" (change)="locNguoiDung()">
+        <option value="">Tất cả trạng thái</option>
+        <option value="Đang hoạt động">Đang hoạt động</option>
+        <option value="Đã khóa">Đã khóa</option>
+      </select>
+    </div>
+  
+    <p class="dang-tai" *ngIf="dangTai">Đang tải người dùng...</p>
+  
+    <p class="thong-bao-loi" *ngIf="loi">{{ loi }}</p>
+  
+    <div class="bang-wrapper" *ngIf="!dangTai && !loi">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Vai trò</th>
+            <th>SĐT</th>
+            <th>Số tin</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <tr *ngFor="let nguoiDung of danhSachHienThi">
+            <td>{{ nguoiDung.id }}</td>
+            <td>{{ nguoiDung.hoTen }}</td>
+            <td>{{ nguoiDung.email }}</td>
+            <td>{{ dinhDangVaiTro(nguoiDung.vaiTro) }}</td>
+            <td>{{ nguoiDung.soDienThoai || '—' }}</td>
+            <td>{{ nguoiDung.soTinDang || 0 }}</td>
+  
+            <td>
+              <span
+                class="badge"
+                [class.hoat-dong]="nguoiDung.trangThai === 'Đang hoạt động'"
+                [class.da-khoa]="nguoiDung.trangThai === 'Đã khóa'">
+                {{ nguoiDung.trangThai }}
+              </span>
+            </td>
+  
+            <td>{{ dinhDangNgay(nguoiDung.ngayTao) }}</td>
+  
+            <td>
+              <button
+                type="button"
+                class="btn-trang-thai"
+                [class.btn-mo-khoa]="nguoiDung.trangThai === 'Đã khóa'"
+                (click)="doiTrangThai(nguoiDung)">
+                {{ nguoiDung.trangThai === 'Đang hoạt động' ? 'Khóa' : 'Mở khóa' }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <p class="thong-bao-rong" *ngIf="!dangTai && !loi && danhSachHienThi.length === 0">
+      Không tìm thấy người dùng phù hợp.
+    </p>
+  </div>

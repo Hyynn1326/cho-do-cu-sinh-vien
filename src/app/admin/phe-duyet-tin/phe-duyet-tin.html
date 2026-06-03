@@ -1,0 +1,24 @@
+<div class="phe-duyet-tin">
+  <div class="section-header">
+    <div>
+      <h2>Phê duyệt tin đăng</h2>
+      <p>Kiểm tra nội dung tin mới trước khi cho phép hiển thị công khai.</p>
+    </div>
+    <select>
+      <option>Tin mới nhất</option>
+      <option>Giá cao trước</option>
+      <option>Giá thấp trước</option>
+    </select>
+  </div>
+
+  <p *ngIf="dangTai">Đang tải tin chờ duyệt...</p>
+  <p *ngIf="!dangTai && danhSachTinChoDuyet.length === 0">Không có tin nào đang chờ duyệt.</p>
+
+  <div class="danh-sach-duyet" *ngIf="!dangTai && danhSachTinChoDuyet.length > 0">
+    <app-the-tin-cho-duyet
+      *ngFor="let tin of danhSachTinChoDuyet"
+      [tin]="tin"
+      (daXuLy)="sauKhiXuLy()">
+    </app-the-tin-cho-duyet>
+  </div>
+</div>

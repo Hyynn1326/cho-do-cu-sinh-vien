@@ -1,0 +1,35 @@
+.khong-co-quyen {
+    min-height: 100vh;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  .card {
+    background: white;
+    padding: 32px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #eee;
+  }
+  
+  .card h1 {
+    color: #d0021b;
+    margin-bottom: 10px;
+  }
+  
+  .card p {
+    color: #555;
+    margin-bottom: 20px;
+  }
+  
+  .card a {
+    background: #222;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+  }

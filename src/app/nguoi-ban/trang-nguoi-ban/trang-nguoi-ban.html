@@ -1,0 +1,27 @@
+<div class="trang-nguoi-ban">
+  <header class="seller-header">
+    <div>
+      <h1>Kênh người bán</h1>
+      <p>Đăng bán đồ cũ, quản lý tin rao vặt và theo dõi trạng thái sản phẩm.</p>
+    </div>
+    <div class="seller-actions">
+      <a routerLink="/nguoi-mua">Trang người mua</a>
+      <button type="button" class="btn-dang-xuat" (click)="dangXuat()">
+        Đăng xuất
+      </button>
+      <a routerLink="/admin">Admin</a>
+    </div>
+  </header>
+
+  <section class="seller-stats">
+    <div><span>12</span><p>Tin đã đăng</p></div>
+    <div><span>8</span><p>Đang bán</p></div>
+    <div><span>3</span><p>Chờ duyệt</p></div>
+    <div><span>1</span><p>Đã bán</p></div>
+  </section>
+
+  <main class="seller-grid">
+    <app-dang-tin></app-dang-tin>
+    <app-tin-cua-toi></app-tin-cua-toi>
+  </main>
+</div>
